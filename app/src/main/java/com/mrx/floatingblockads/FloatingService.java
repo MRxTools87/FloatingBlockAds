@@ -90,7 +90,13 @@ private void toggleVpn() {
         updateIcon();
 
         vpn.setAction(AdBlockVpnService.ACTION_STOP);
+
+    try {
+        android.util.Log.e("FloatingBlockAds", "MENGIRIM PERINTAH STOP VPN");
         startService(vpn);
+    } catch (Exception e) {
+        android.util.Log.e("FloatingBlockAds", "GAGAL MENGIRIM STOP", e);
+    }
 
     } else {
         // AKTIFKAN VPN

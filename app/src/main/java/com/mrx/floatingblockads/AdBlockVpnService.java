@@ -38,14 +38,16 @@ public class AdBlockVpnService extends VpnService {
 
         // Perintah mematikan VPN dari floating button
         if (intent != null &&
-                ACTION_STOP.equals(intent.getAction())) {
+        ACTION_STOP.equals(intent.getAction())) {
 
-            getSharedPreferences("adblock", MODE_PRIVATE)
-                    .edit().putBoolean("vpn_active", false).apply();
-
-            stopSelf();
-            return START_NOT_STICKY;
-        }
+        Log.e(TAG, "PERINTAH STOP DITERIMA");
+    
+        getSharedPreferences("adblock", MODE_PRIVATE)
+                .edit().putBoolean("vpn_active", false).apply();
+    
+        stopSelf();
+        return START_NOT_STICKY;
+    }
 
         if (vpnInterface != null) {
             return START_STICKY;
@@ -524,6 +526,8 @@ public class AdBlockVpnService extends VpnService {
 
     @Override
     public void onDestroy() {
+    
+        Log.e(TAG, "VPN SERVICE DESTROYED");
 
         // Matikan status VPN
         getSharedPreferences("adblock", MODE_PRIVATE)
