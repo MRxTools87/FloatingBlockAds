@@ -24,8 +24,7 @@ public class AdBlockVpnService extends VpnService {
 
     private static final String TAG = "FloatingBlockAds";
 
-    public static final String ACTION_STOP =
-            "com.mrx.floatingblockads.STOP_VPN";
+    public static final String ACTION_STOP = "com.mrx.floatingblockads.STOP_VPN";
 
     private static final String CHANNEL_ID = "floating_block_ads";
     private static final String DNS_IP = "10.10.10.2";

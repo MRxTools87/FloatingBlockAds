@@ -76,24 +76,36 @@ public class FloatingService extends Service {
         icon.setText(enabled ? "A" : "OFF");
     }
 
-    private void toggleVpn() {
-        enabled = !enabled;
+    
+private void toggleVpn() {
+    Intent vpn = new Intent(this, AdBlockVpnService.class);
+
+    if (enabled) {
+        // MATIKAN VPN
+        enabled = false;
 
         getSharedPreferences(PREF, MODE_PRIVATE)
-            .edit().putBoolean("vpn_active", enabled).apply();
+                .edit().putBoolean("vpn_active", false).apply();
 
         updateIcon();
 
-        Intent vpn = new Intent(this, AdBlockVpnService.class);
-        if (enabled) {
-            if (Build.VERSION.SDK_INT >= 26)
-                startForegroundService(vpn);
-            else
-                startService(vpn);
+        vpn.setAction(AdBlockVpnService.ACTION_STOP);
+        startService(vpn);
+
+    } else {
+        // AKTIFKAN VPN
+        enabled = true;
+
+        updateIcon();
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(vpn);
         } else {
-            stopService(vpn);
+            startService(vpn);
         }
     }
+}
+
 
     private void showIcon() {
         wm = (WindowManager)getSystemService(WINDOW_SERVICE);
