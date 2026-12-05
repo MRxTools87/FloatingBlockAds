@@ -388,6 +388,14 @@ private boolean isBlocked(String domain) {
             "ironsrc.com",
             "moloco.com",
             "pangle.io",
+            
+            // Alternatif jaringan iklan
+            "doubleverify.com",
+            "applvn.com",
+            "tiktokpangle-b.us",
+            "inmobi.com",
+            "taxssp.com",
+            "liftoff.io"
 
             // Pangle additional endpoint
             "tiktokpangle.us",
