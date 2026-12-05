@@ -1,4 +1,3 @@
-
 package com.mrx.floatingblockads;
 
 import android.app.Notification;
@@ -12,12 +11,16 @@ import android.os.ParcelFileDescriptor;
 import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.SocketTimeoutException;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 
 public class AdBlockVpnService extends VpnService {
@@ -30,6 +33,9 @@ public class AdBlockVpnService extends VpnService {
     private static final String DNS_IP = "10.10.10.2";
     private static final String UPSTREAM_DNS = "1.1.1.1";
 
+    private static final Object MONITOR_LOCK = new Object();
+    private static final String MONITOR_FILE = "melolo_dns_monitor.txt";
+
     private ParcelFileDescriptor vpnInterface;
     private Thread worker;
 
@@ -39,31 +45,31 @@ public class AdBlockVpnService extends VpnService {
         // Perintah mematikan VPN dari floating button
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
 
-        Log.e(TAG, "STOP VPN DITERIMA");
-    
-        getSharedPreferences("adblock", MODE_PRIVATE)
-                .edit().putBoolean("vpn_active", false).apply();
-    
-        if (worker != null) {
-            worker.interrupt();
-            worker = null;
-        }
-    
-        try {
-            if (vpnInterface != null) {
-                vpnInterface.close();
-                vpnInterface = null;
-                Log.e(TAG, "VPN INTERFACE BERHASIL DITUTUP");
+            Log.e(TAG, "STOP VPN DITERIMA");
+
+            getSharedPreferences("adblock", MODE_PRIVATE)
+                    .edit().putBoolean("vpn_active", false).apply();
+
+            if (worker != null) {
+                worker.interrupt();
+                worker = null;
             }
-        } catch (Exception e) {
-            Log.e(TAG, "GAGAL MENUTUP VPN", e);
+
+            try {
+                if (vpnInterface != null) {
+                    vpnInterface.close();
+                    vpnInterface = null;
+                    Log.e(TAG, "VPN INTERFACE BERHASIL DITUTUP");
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "GAGAL MENUTUP VPN", e);
+            }
+
+            stopForeground(true);
+            stopSelf(startId);
+
+            return START_NOT_STICKY;
         }
-    
-        stopForeground(true);
-        stopSelf(startId);
-    
-        return START_NOT_STICKY;
-    }
 
         if (vpnInterface != null) {
             return START_STICKY;
@@ -243,7 +249,13 @@ public class AdBlockVpnService extends VpnService {
 
         if (domain == null) return null;
 
-        if (isBlocked(domain)) {
+        boolean blocked = isBlocked(domain);
+
+        // Catat setiap domain DNS yang melewati VPN Melolo.
+        // File tersimpan di Android/data/com.mrx.floatingblockads/files/
+        recordDomain(domain, blocked);
+
+        if (blocked) {
             dnsResponse = blockedResponse(query);
             Log.i(TAG, "BLOCK " + domain);
         } else {
@@ -259,6 +271,53 @@ public class AdBlockVpnService extends VpnService {
         return buildIpv4UdpResponse(
                 packet, ipHeaderLength, udpOffset, dnsResponse
         );
+    }
+
+    private void recordDomain(String domain, boolean blocked) {
+        if (domain == null || domain.isEmpty()) return;
+
+        String clean = domain.trim().toLowerCase(Locale.ROOT);
+        while (clean.endsWith(".")) {
+            clean = clean.substring(0, clean.length() - 1);
+        }
+
+        if (clean.isEmpty() || clean.length() > 253
+                || !clean.matches("[a-z0-9._-]+")) {
+            return;
+        }
+
+        String timestamp = new SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss", Locale.US
+        ).format(new Date());
+
+        String status = blocked ? "BLOCKED" : "ALLOWED";
+        String line = timestamp + " | " + status + " | " + clean + "\n";
+
+        synchronized (MONITOR_LOCK) {
+            File dir = getExternalFilesDir(null);
+            if (dir == null) {
+                dir = getFilesDir();
+            }
+
+            File file = new File(dir, MONITOR_FILE);
+
+            try {
+                // Batasi ukuran log agar tidak terus membesar.
+                if (file.exists() && file.length() > 1024 * 1024) {
+                    try (FileOutputStream clear = new FileOutputStream(file, false)) {
+                        clear.write("Log direset karena melewati 1 MB\n"
+                                .getBytes(StandardCharsets.UTF_8));
+                    }
+                }
+
+                try (FileOutputStream out = new FileOutputStream(file, true)) {
+                    out.write(line.getBytes(StandardCharsets.UTF_8));
+                    out.flush();
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "Gagal menyimpan domain monitor", e);
+            }
+        }
     }
 
     private byte[] forwardDns(byte[] query) {
@@ -542,7 +601,7 @@ public class AdBlockVpnService extends VpnService {
 
     @Override
     public void onDestroy() {
-    
+
         Log.e(TAG, "VPN SERVICE DESTROYED");
 
         // Matikan status VPN
