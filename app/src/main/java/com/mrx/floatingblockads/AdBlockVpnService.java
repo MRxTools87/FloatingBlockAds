@@ -368,32 +368,54 @@ public class AdBlockVpnService extends VpnService {
         }
     }
 
-    private boolean isBlocked(String domain) {
+    
+private boolean isBlocked(String domain) {
 
-        String d = domain.toLowerCase(Locale.ROOT);
+    String d = domain.toLowerCase(Locale.ROOT);
 
-        String[] blocked = {
-                "doubleclick.net",
-                "googlesyndication.com",
-                "googleadservices.com",
-                "adservice.google.com",
-                "adnxs.com",
-                "applovin.com",
-                "unityads.unity3d.com",
-                "vungle.com",
-                "ironsrc.com",
-                "moloco.com",
-                "pangle.io"
-        };
+    String[] blocked = {
+            // Google Ads
+            "doubleclick.net",
+            "googlesyndication.com",
+            "googleadservices.com",
+            "adservice.google.com",
 
-        for (String item : blocked) {
-            if (d.equals(item) || d.endsWith("." + item)) {
-                return true;
-            }
+            // Ad networks
+            "adnxs.com",
+            "applovin.com",
+            "unityads.unity3d.com",
+            "vungle.com",
+            "ironsrc.com",
+            "moloco.com",
+            "pangle.io",
+
+            // Pangle additional endpoint
+            "tiktokpangle.us",
+
+            // InMobi
+            "supply.inmobicdn.net",
+            "i.l-new.inmobicdn.net",
+
+            // Moloco creative delivery
+            "cdn-f.adsmoloco.com",
+            "noti-asia.adsmoloco.com",
+
+            // Liftoff
+            "impression-asia.liftoff.io",
+            "adexp.liftoff.io",
+            "cdn.liftoff-creatives.io",
+            "click.liftoff.io"
+    };
+
+    for (String item : blocked) {
+        if (d.equals(item) || d.endsWith("." + item)) {
+            return true;
         }
-
-        return false;
     }
+
+    return false;
+}
+
 
     private String readQuestionName(byte[] dns) {
         try {
