@@ -37,15 +37,31 @@ public class AdBlockVpnService extends VpnService {
     public int onStartCommand(Intent intent, int flags, int startId) {
 
         // Perintah mematikan VPN dari floating button
-        if (intent != null &&
-        ACTION_STOP.equals(intent.getAction())) {
+        if (intent != null && ACTION_STOP.equals(intent.getAction())) {
 
-        Log.e(TAG, "PERINTAH STOP DITERIMA");
+        Log.e(TAG, "STOP VPN DITERIMA");
     
         getSharedPreferences("adblock", MODE_PRIVATE)
                 .edit().putBoolean("vpn_active", false).apply();
     
-        stopSelf();
+        if (worker != null) {
+            worker.interrupt();
+            worker = null;
+        }
+    
+        try {
+            if (vpnInterface != null) {
+                vpnInterface.close();
+                vpnInterface = null;
+                Log.e(TAG, "VPN INTERFACE BERHASIL DITUTUP");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "GAGAL MENUTUP VPN", e);
+        }
+    
+        stopForeground(true);
+        stopSelf(startId);
+    
         return START_NOT_STICKY;
     }
 
