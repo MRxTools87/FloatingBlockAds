@@ -379,15 +379,25 @@ private boolean isBlocked(String domain) {
             "googlesyndication.com",
             "googleadservices.com",
             "adservice.google.com",
+            "googleusercontent.com",
 
             // Ad networks
             "adnxs.com",
             "applovin.com",
             "unityads.unity3d.com",
+            "unity3d.com",
             "vungle.com",
             "ironsrc.com",
             "moloco.com",
             "pangle.io",
+            "fizzopic.org",
+            "byteoversea.com",
+            "tmtreader.com",
+            "facebook.com",
+            "akamai.net",
+            "ibytedtos.com",
+            "i18n-pglstatp.com",
+            "sf16-static.i18n-pglstatp.com",
             
             // Alternatif jaringan iklan
             "doubleverify.com",
@@ -406,10 +416,12 @@ private boolean isBlocked(String domain) {
             "tiktokpangle.us",
 
             // InMobi
+            "inmobicdn.net",
             "supply.inmobicdn.net",
             "i.l-new.inmobicdn.net",
 
             // Moloco creative delivery
+            "adsmoloco.com",
             "cdn-f.adsmoloco.com",
             "noti-asia.adsmoloco.com",
 
@@ -418,6 +430,7 @@ private boolean isBlocked(String domain) {
             "adexp.liftoff.io",
             "cdn.liftoff-creatives.io",
             "click.liftoff.io"
+            "liftoff.io",
     };
 
     for (String item : blocked) {
