@@ -31,12 +31,12 @@ public class FloatingService extends Service {
         }
         Notification n = Build.VERSION.SDK_INT >= 26
             ? new Notification.Builder(this, CHANNEL)
-                .setSmallIcon(android.R.drawable.stat_sys_protected)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("FloatingBlockAds")
                 .setContentText("Kontrol AdBlock Melolo")
                 .setOngoing(true).build()
             : new Notification.Builder(this)
-                .setSmallIcon(android.R.drawable.stat_sys_protected)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentTitle("FloatingBlockAds")
                 .setContentText("Kontrol AdBlock Melolo")
                 .setOngoing(true).build();

@@ -74,14 +74,14 @@ public class AdBlockVpnService extends VpnService {
         Notification notification;
         if (Build.VERSION.SDK_INT >= 26) {
             notification = new Notification.Builder(this, CHANNEL_ID)
-                    .setSmallIcon(android.R.drawable.stat_sys_protected)
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .setContentTitle("FloatingBlockAds aktif")
                     .setContentText("Memfilter permintaan DNS Melolo")
                     .setOngoing(true)
                     .build();
         } else {
             notification = new Notification.Builder(this)
-                    .setSmallIcon(android.R.drawable.stat_sys_protected)
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
                     .setContentTitle("FloatingBlockAds aktif")
                     .setContentText("Memfilter permintaan DNS Melolo")
                     .setOngoing(true)
