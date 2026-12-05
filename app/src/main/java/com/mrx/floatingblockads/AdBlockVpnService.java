@@ -395,7 +395,7 @@ private boolean isBlocked(String domain) {
             "tiktokpangle-b.us",
             "inmobi.com",
             "taxssp.com",
-            "liftoff.io"
+            "liftoff.io",
 
             // Pangle additional endpoint
             "tiktokpangle.us",
