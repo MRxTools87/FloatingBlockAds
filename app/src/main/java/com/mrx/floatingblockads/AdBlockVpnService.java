@@ -429,7 +429,7 @@ private boolean isBlocked(String domain) {
             "impression-asia.liftoff.io",
             "adexp.liftoff.io",
             "cdn.liftoff-creatives.io",
-            "click.liftoff.io"
+            "click.liftoff.io",
             "liftoff.io",
     };
 
