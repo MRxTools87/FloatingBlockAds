@@ -397,7 +397,10 @@ private boolean isBlocked(String domain) {
             "taxssp.com",
             "liftoff.io",
             "taxsdk.com",
+            "taxsdkgo.com",
+            "mtgglobals.com",
             "config.ssp.taxsdk.com",
+            "config.ssp.taxsdkgo.com",
 
             // Pangle additional endpoint
             "tiktokpangle.us",
