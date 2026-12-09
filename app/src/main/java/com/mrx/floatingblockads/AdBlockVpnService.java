@@ -423,6 +423,11 @@ public class AdBlockVpnService extends VpnService {
             "byteintl.com",
             "tiktokv.com",
             "byteintlapi.com",
+            "firebaselogging.googleapis.com",
+            "www.googletagservices.com",
+            "fonts.googleapis.com",
+            "googleapis.com",
+            "googletagservices.com",
             
             // Alternatif jaringan iklan
             "doubleverify.com",
