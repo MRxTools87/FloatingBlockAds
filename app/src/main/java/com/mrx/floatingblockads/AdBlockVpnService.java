@@ -422,6 +422,8 @@ public class AdBlockVpnService extends VpnService {
             "appsflyersdk.com",
             "byteintl.com",
             "tiktokv.com",
+            "melolostatic.com",
+            "byteintlapi.com",
             
             // Alternatif jaringan iklan
             "doubleverify.com",
