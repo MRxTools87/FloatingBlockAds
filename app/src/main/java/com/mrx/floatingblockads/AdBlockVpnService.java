@@ -428,6 +428,10 @@ public class AdBlockVpnService extends VpnService {
             "fonts.googleapis.com",
             "googleapis.com",
             "googletagservices.com",
+            "q",
+            "v19-ml.melolostatic.com",
+            "p16-common-sign.tiktokcdn.com",
+            "v16-ml.melolostatic.com",
             
             // Alternatif jaringan iklan
             "doubleverify.com",
